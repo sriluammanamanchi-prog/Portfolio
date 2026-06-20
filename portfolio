@@ -1,0 +1,2154 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>[A Sri Valli] | AI & IT Specialist Portfolio</title>
+    <!-- Google Fonts Integration -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+    
+    <style>
+      /* ========================================================================= */
+      /* ROOT DESIGN TOKENS & CYBERPUNK VARIABLES                                  */
+      /* ========================================================================= */
+      :root {
+        --color-bg-darkest: #060814;
+        --color-bg-darker: #0d1127;
+        --color-bg-card: rgba(20, 27, 49, 0.7);
+        --color-bg-accent: rgba(30, 41, 74, 0.5);
+        
+        /* Neon Color Spectrum */
+        --neon-blue: #00f2fe;
+        --neon-green: #39ff14;
+        --neon-purple: #b92ffc;
+        --neon-cyan: #05f0ff;
+        
+        /* Typography */
+        --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
+        --font-mono: 'JetBrains Mono', monospace;
+        
+        --text-primary: #f1f5f9;
+        --text-secondary: #94a3b8;
+        --text-muted: #64748b;
+        
+        /* Grid Density Mapping */
+        --cyber-grid: linear-gradient(rgba(0, 242, 254, 0.03) 1px, transparent 1px),
+                     linear-gradient(90deg, rgba(0, 242, 254, 0.03) 1px, transparent 1px);
+        
+        --transition-glow: 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+      }
+
+      /* Base Reset & Typography Setup */
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        scroll-behavior: smooth;
+      }
+
+      body {
+        background-color: var(--color-bg-darkest);
+        color: var(--text-primary);
+        font-family: var(--font-sans);
+        line-height: 1.6;
+        overflow-x: hidden;
+        position: relative;
+      }
+
+      /* Cyber grid background decoration */
+      body::before {
+        content: "";
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background-image: var(--cyber-grid);
+        background-size: 50px 50px;
+        z-index: -2;
+        pointer-events: none;
+      }
+
+      /* Glow orb lights styling */
+      .glow-orb {
+        position: fixed;
+        width: 350px;
+        height: 350px;
+        background: radial-gradient(circle, rgba(0, 242, 254, 0.15) 0%, rgba(185, 47, 252, 0.05) 50%, transparent 100%);
+        border-radius: 50%;
+        filter: blur(80px);
+        z-index: -1;
+        pointer-events: none;
+        animation: drift 25s infinite alternate ease-in-out;
+      }
+      .glow-orb-one {
+        top: 10%;
+        right: -5%;
+        background: radial-gradient(circle, rgba(0, 242, 254, 0.12) 0%, transparent 70%);
+      }
+      .glow-orb-two {
+        bottom: 20%;
+        left: -10%;
+        background: radial-gradient(circle, rgba(185, 47, 252, 0.1) 0%, transparent 70%);
+        animation-delay: -5s;
+      }
+
+      @keyframes drift {
+        0% { transform: translate(0, 0) scale(1); }
+        50% { transform: translate(50px, 100px) scale(1.2); }
+        100% { transform: translate(-30px, -50px) scale(0.9); }
+      }
+
+      /* Utility Container styles */
+      .container {
+        width: 100%;
+        max-width: 1200px;
+        margin: 0 auto;
+        padding-left: 2rem;
+        padding-right: 2rem;
+      }
+
+      /* Typography Accent System */
+      h1, h2, h3, h4, h5, h6 {
+        font-family: var(--font-sans);
+        letter-spacing: -0.02em;
+        font-weight: 700;
+      }
+
+      .section-header {
+        margin-bottom: 3.5rem;
+        text-align: center;
+        position: relative;
+      }
+
+      .section-badge {
+        font-family: var(--font-mono);
+        text-transform: uppercase;
+        letter-spacing: 0.15em;
+        font-size: 0.75rem;
+        color: var(--neon-cyan);
+        display: inline-block;
+        padding: 0.35rem 0.85rem;
+        background: rgba(0, 242, 254, 0.1);
+        border: 1px solid rgba(0, 242, 254, 0.2);
+        border-radius: 9999px;
+        margin-bottom: 0.75rem;
+        font-weight: 500;
+        box-shadow: 0 0 10px rgba(0, 242, 254, 0.1);
+      }
+
+      .section-title {
+        font-size: 2.25rem;
+        font-weight: 700;
+        color: var(--text-primary);
+        position: relative;
+        display: inline-block;
+      }
+
+      .section-title::after {
+        content: '';
+        display: block;
+        width: 40px;
+        height: 3px;
+        background: var(--neon-purple);
+        margin: 0.75rem auto 0;
+        box-shadow: 0 0 8px var(--neon-purple);
+        border-radius: 999px;
+      }
+
+      /* Placeholder tags style highlight across the layout */
+      .placeholder-val {
+        font-family: var(--font-mono);
+        color: var(--neon-cyan);
+        background: rgba(0, 242, 254, 0.08);
+        border: 1px dashed rgba(0, 242, 254, 0.35);
+        padding: 0.15rem 0.4rem;
+        border-radius: 4px;
+        font-size: 0.95em;
+        word-break: break-all;
+        box-shadow: inset 0 0 4px rgba(0, 242, 254, 0.05);
+      }
+
+      /* Special custom highlight within headers/hero */
+      .hero-title .placeholder-val {
+        border-width: 2px;
+        font-size: 1.1em;
+        text-shadow: 0 0 20px rgba(5, 240, 255, 0.3);
+        background: rgba(0, 242, 254, 0.12);
+        padding: 0.3rem 0.75rem;
+      }
+
+      /* Scrollbar Overrides */
+      ::-webkit-scrollbar {
+        width: 10px;
+      }
+      ::-webkit-scrollbar-track {
+        background: var(--color-bg-darkest);
+      }
+      ::-webkit-scrollbar-thumb {
+        background: var(--color-bg-accent);
+        border: 2px solid var(--color-bg-darkest);
+        border-radius: 6px;
+      }
+      ::-webkit-scrollbar-thumb:hover {
+        background: var(--neon-cyan);
+      }
+
+      /* ========================================================================= */
+      /* STICKY TOP NAVIGATION BAR                                                 */
+      /* ========================================================================= */
+      .navbar {
+        position: sticky;
+        top: 0;
+        z-index: 1000;
+        background: rgba(6, 8, 20, 0.8);
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
+        border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        transition: all 0.3s ease;
+      }
+
+      .navbar.navbar-scrolled {
+        background: rgba(6, 8, 20, 0.95);
+        box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.5);
+        border-bottom: 1px solid rgba(0, 242, 254, 0.15);
+      }
+
+      .navbar-container {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        height: 70px;
+      }
+
+      .nav-logo {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        font-family: var(--font-mono);
+        font-weight: 700;
+        text-decoration: none;
+        color: var(--text-primary);
+        font-size: 1.15rem;
+      }
+
+      .nav-logo-icon {
+        color: var(--neon-cyan);
+        filter: drop-shadow(0 0 3px rgba(0, 242, 254, 0.5));
+      }
+
+      .nav-links {
+        display: flex;
+        align-items: center;
+        list-style: none;
+        gap: 2rem;
+      }
+
+      .nav-link {
+        text-decoration: none;
+        color: var(--text-secondary);
+        font-size: 0.875rem;
+        font-weight: 500;
+        transition: color var(--transition-glow);
+        position: relative;
+        display: flex;
+        align-items: center;
+        padding: 0.5rem 0;
+      }
+
+      .nav-link:hover, .nav-link.active {
+        color: var(--neon-cyan);
+        text-shadow: 0 0 8px rgba(0, 242, 254, 0.4);
+      }
+
+      /* Animated anchor border effect */
+      .nav-link::after {
+        content: "";
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        width: 100%;
+        height: 2px;
+        background: linear-gradient(90deg, var(--neon-cyan), var(--neon-purple));
+        transform: scaleX(0);
+        transform-origin: right;
+        transition: transform 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+      }
+
+      .nav-link:hover::after, .nav-link.active::after {
+        transform: scaleX(1);
+        transform-origin: left;
+      }
+
+      /* Mobile Burger Hamburger Icon */
+      .burger-menu {
+        display: none;
+        background: transparent;
+        border: none;
+        cursor: pointer;
+        padding: 0.5rem;
+        position: relative;
+        z-index: 1001;
+      }
+
+      .burger-line {
+        display: block;
+        width: 24px;
+        height: 2px;
+        background-color: var(--text-primary);
+        margin: 6px 0;
+        transition: all 0.3s ease;
+      }
+
+      .burger-menu.open .burger-line:nth-child(1) {
+        transform: translateY(8px) rotate(45deg);
+        background-color: var(--neon-cyan);
+      }
+      .burger-menu.open .burger-line:nth-child(2) {
+        opacity: 0;
+      }
+      .burger-menu.open .burger-line:nth-child(3) {
+        transform: translateY(-8px) rotate(-45deg);
+        background-color: var(--neon-cyan);
+      }
+
+      /* ========================================================================= */
+      /* HERO SECTION & METADATA                                                   */
+      /* ========================================================================= */
+      .hero-section {
+        min-height: calc(100vh - 70px);
+        display: flex;
+        align-items: center;
+        padding-top: 4rem;
+        padding-bottom: 4rem;
+        position: relative;
+      }
+
+      .hero-grid {
+        display: grid;
+        grid-template-columns: 1.2fr 0.8fr;
+        gap: 4rem;
+        align-items: center;
+      }
+
+      .hero-content {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .hero-greeting {
+        font-family: var(--font-mono);
+        font-size: 0.95rem;
+        color: var(--neon-cyan);
+        margin-bottom: 1rem;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+      }
+
+      .hero-greeting::before {
+        content: "";
+        display: inline-block;
+        width: 8px;
+        height: 8px;
+        background-color: var(--neon-cyan);
+        box-shadow: 0 0 8px var(--neon-cyan);
+        border-radius: 50%;
+        animation: pulse 1.5s infinite;
+      }
+
+      @keyframes pulse {
+        0% { transform: scale(1); opacity: 1; }
+        50% { transform: scale(1.4); opacity: 0.5; }
+        100% { transform: scale(1); opacity: 1; }
+      }
+
+      .hero-title {
+        font-size: 3.5rem;
+        font-weight: 800;
+        line-height: 1.15;
+        margin-bottom: 1.5rem;
+      }
+
+      .hero-subtitle {
+        font-size: 1.5rem;
+        font-weight: 500;
+        color: var(--text-secondary);
+        margin-bottom: 1.5rem;
+        letter-spacing: -0.01em;
+      }
+
+      .hero-bio {
+        font-size: 1.1rem;
+        color: var(--text-secondary);
+        max-width: 600px;
+        margin-bottom: 2.5rem;
+      }
+
+      .hero-cta {
+        display: flex;
+        gap: 1.5rem;
+        flex-wrap: wrap;
+      }
+
+      /* Cyber Glow Button Style */
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.65rem;
+        padding: 0.85rem 1.75rem;
+        font-size: 0.875rem;
+        font-weight: 600;
+        font-family: var(--font-sans);
+        border-radius: 8px;
+        cursor: pointer;
+        transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+        text-decoration: none;
+        position: relative;
+        overflow: hidden;
+      }
+
+      .btn-primary {
+        background: linear-gradient(90deg, var(--neon-cyan), var(--neon-blue));
+        color: var(--color-bg-darkest);
+        border: none;
+        box-shadow: 0 4px 15px rgba(0, 242, 254, 0.25);
+      }
+
+      .btn-primary:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 6px 20px rgba(0, 242, 254, 0.45);
+      }
+
+      .btn-secondary {
+        background: transparent;
+        color: var(--text-primary);
+        border: 1px solid rgba(255, 255, 255, 0.15);
+        background: rgba(255, 255, 255, 0.02);
+      }
+
+      .btn-secondary:hover {
+        border-color: var(--neon-purple);
+        color: var(--neon-purple);
+        box-shadow: 0 0 15px rgba(185, 47, 252, 0.2);
+        transform: translateY(-2px);
+      }
+
+      /* Interactive Picture Card Frame decoration */
+      .hero-image-wrapper {
+        position: relative;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+      }
+
+      .hero-image-card {
+        width: 320px;
+        height: 380px;
+        background: var(--color-bg-card);
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        border-radius: 16px;
+        overflow: hidden;
+        position: relative;
+        box-shadow: 0 20px 40px rgba(0,0,0,0.4);
+        transition: all 0.5s ease;
+      }
+
+      .hero-image-card img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        opacity: 0.8;
+        transition: all 0.5s ease;
+        filter: grayscale(40%) contrast(110%);
+      }
+
+      .hero-image-card:hover img {
+        transform: scale(1.05);
+        filter: grayscale(0%) contrast(100%);
+        opacity: 1;
+      }
+
+      /* Holographic layout borders */
+      .hero-image-wrapper::after {
+        content: "";
+        position: absolute;
+        top: -12px;
+        right: -12px;
+        width: calc(100% + 24px);
+        height: calc(100% + 24px);
+        border: 1px solid rgba(0, 242, 254, 0.25);
+        border-radius: 20px;
+        pointer-events: none;
+        z-index: -1;
+        transition: all 0.3s ease;
+      }
+
+      .hero-image-wrapper:hover::after {
+        border-color: var(--neon-purple);
+        transform: rotate(2deg) scale(0.98);
+        box-shadow: 0 0 20px rgba(185, 47, 252, 0.15);
+      }
+
+      .social-bar {
+        display: flex;
+        gap: 1.25rem;
+        margin-top: 2rem;
+      }
+
+      .social-link {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 42px;
+        height: 42px;
+        border-radius: 8px;
+        background: var(--color-bg-accent);
+        border: 1px solid rgba(255, 255, 255, 0.05);
+        color: var(--text-secondary);
+        transition: all 0.3s ease;
+      }
+
+      .social-link:hover {
+        background: var(--neon-cyan);
+        color: var(--color-bg-darkest);
+        transform: translateY(-3px);
+        box-shadow: 0 5px 12px rgba(5, 240, 255, 0.3);
+      }
+
+      /* ========================================================================= */
+      /* SKILLS MATRIX WITH DYNAMIC FILTERING                                      */
+      /* ========================================================================= */
+      .skills-section {
+        padding: 6rem 0;
+        position: relative;
+      }
+
+      .skills-filter {
+        display: flex;
+        justify-content: center;
+        gap: 1rem;
+        flex-wrap: wrap;
+        margin-bottom: 3.5rem;
+      }
+
+      .filter-btn {
+        font-family: var(--font-sans);
+        background: rgba(255, 255, 255, 0.03);
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        color: var(--text-secondary);
+        padding: 0.6rem 1.25rem;
+        font-size: 0.85rem;
+        font-weight: 500;
+        border-radius: 8px;
+        cursor: pointer;
+        transition: all 0.3s ease;
+      }
+
+      .filter-btn:hover {
+        border-color: var(--neon-cyan);
+        color: var(--text-primary);
+        background: rgba(0, 242, 254, 0.03);
+      }
+
+      .filter-btn.active {
+        background: rgba(0, 242, 254, 0.12);
+        border-color: var(--neon-cyan);
+        color: var(--neon-cyan);
+        box-shadow: 0 0 10px rgba(0, 242, 254, 0.1);
+      }
+
+      .skills-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+        gap: 2rem;
+      }
+
+      /* Skill Card Spec */
+      .skill-card {
+        background: var(--color-bg-card);
+        border: 1px solid rgba(255, 255, 255, 0.06);
+        border-radius: 12px;
+        padding: 1.5rem;
+        transition: all 0.3s ease;
+        position: relative;
+        overflow: hidden;
+      }
+
+      .skill-card::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 3px;
+        height: 100%;
+        background: var(--neon-blue);
+        transform: scaleY(0.4);
+        transform-origin: bottom;
+        transition: transform 0.3s ease;
+      }
+
+      .skill-card:hover {
+        transform: translateY(-4px);
+        border-color: rgba(0, 242, 254, 0.25);
+        box-shadow: 0 10px 20px -5px rgba(0,0,0,0.3);
+      }
+
+      .skill-card:hover::before {
+        transform: scaleY(1);
+      }
+
+      .skill-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 1.25rem;
+      }
+
+      .skill-title {
+        font-size: 1.1rem;
+        font-weight: 600;
+        color: var(--text-primary);
+      }
+
+      .skill-icon-wrap {
+        width: 36px;
+        height: 36px;
+        border-radius: 6px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: var(--color-bg-accent);
+        color: var(--neon-cyan);
+      }
+
+      .skill-meta {
+        font-size: 0.85rem;
+        color: var(--text-muted);
+        font-family: var(--font-mono);
+        margin-bottom: 0.5rem;
+      }
+
+      .skill-bar-outer {
+        height: 6px;
+        background: rgba(255,255,255,0.05);
+        border-radius: 999px;
+        overflow: hidden;
+        position: relative;
+      }
+
+      .skill-bar-inner {
+        height: 100%;
+        background: linear-gradient(90deg, var(--neon-blue), var(--neon-cyan));
+        border-radius: 999px;
+        width: 0; /* Animated dynamically on load via JS */
+        transition: width 1s cubic-bezier(0.2, 0.8, 0.2, 1);
+        box-shadow: 0 0 8px rgba(0, 242, 254, 0.5);
+      }
+
+      /* ========================================================================= */
+      /* PROJECTS SHOWCASE                                                         */
+      /* ========================================================================= */
+      .projects-section {
+        padding: 6rem 0;
+        background: rgba(13, 17, 39, 0.4);
+        position: relative;
+      }
+
+      .projects-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+        gap: 2.5rem;
+      }
+
+      .project-card {
+        background: var(--color-bg-card);
+        border: 1px solid rgba(255, 255, 255, 0.05);
+        border-radius: 16px;
+        overflow: hidden;
+        transition: all 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
+        display: flex;
+        flex-direction: column;
+        height: 100%;
+      }
+
+      .project-card:hover {
+        transform: translateY(-8px);
+        border-color: rgba(185, 47, 252, 0.3);
+        box-shadow: 0 20px 40px -15px rgba(0,0,0,0.5), 0 0 15px rgba(185, 47, 252, 0.1);
+      }
+
+      .project-thumbnail {
+        height: 200px;
+        background-color: var(--color-bg-accent);
+        position: relative;
+        overflow: hidden;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+      }
+
+      .project-thumbnail img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        opacity: 0.7;
+        transition: transform 0.4s ease;
+      }
+
+      .project-card:hover .project-thumbnail img {
+        transform: scale(1.05);
+        opacity: 0.95;
+      }
+
+      .project-cat {
+        position: absolute;
+        top: 1rem;
+        left: 1rem;
+        font-family: var(--font-mono);
+        font-size: 0.7rem;
+        text-transform: uppercase;
+        letter-spacing: 0.1em;
+        padding: 0.3rem 0.65rem;
+        background: rgba(0, 0, 0, 0.85);
+        border: 1px solid rgba(0, 242, 254, 0.25);
+        color: var(--neon-cyan);
+        border-radius: 4px;
+        z-index: 10;
+        backdrop-filter: blur(4px);
+      }
+
+      .project-body {
+        padding: 1.75rem;
+        display: flex;
+        flex-direction: column;
+        flex-grow: 1;
+      }
+
+      .project-title {
+        font-size: 1.35rem;
+        font-weight: 700;
+        color: var(--text-primary);
+        margin-bottom: 0.75rem;
+      }
+
+      .project-desc {
+        color: var(--text-secondary);
+        font-size: 0.9rem;
+        margin-bottom: 1.5rem;
+        flex-grow: 1;
+      }
+
+      .project-tags {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.5rem;
+        margin-bottom: 1.5rem;
+      }
+
+      .project-tag {
+        font-family: var(--font-mono);
+        font-size: 0.75rem;
+        color: var(--text-secondary);
+        background: rgba(255, 255, 255, 0.05);
+        padding: 0.2rem 0.6rem;
+        border-radius: 4px;
+        border: 1px solid rgba(255, 255, 255, 0.05);
+      }
+
+      .project-links {
+        display: flex;
+        gap: 1rem;
+        margin-top: auto;
+      }
+
+      .project-link-btn {
+        flex: 1;
+        text-decoration: none;
+        font-size: 0.8rem;
+        font-weight: 600;
+        padding: 0.65rem;
+        border-radius: 6px;
+        text-align: center;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.4rem;
+        transition: all 0.25s ease;
+      }
+
+      .project-link-btn.primary {
+        background: rgba(185, 47, 252, 0.1);
+        border: 1px solid rgba(185, 47, 252, 0.3);
+        color: var(--text-primary);
+      }
+
+      .project-link-btn.primary:hover {
+        background: var(--neon-purple);
+        border-color: var(--neon-purple);
+        box-shadow: 0 0 12px rgba(185, 47, 252, 0.3);
+      }
+
+      .project-link-btn.secondary {
+        background: rgba(255, 255, 255, 0.03);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        color: var(--text-secondary);
+      }
+
+      .project-link-btn.secondary:hover {
+        border-color: rgba(255, 255, 255, 0.2);
+        color: var(--text-primary);
+      }
+
+      /* ========================================================================= */
+      /* CERTIFICATIONS & ACHIEVEMENTS                                             */
+      /* ========================================================================= */
+      .certs-section {
+        padding: 6rem 0;
+        position: relative;
+      }
+
+      .certs-row {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+        gap: 2rem;
+      }
+
+      .cert-card {
+        background: var(--color-bg-card);
+        border: 1px solid rgba(255, 255, 255, 0.05);
+        border-radius: 12px;
+        padding: 1.5rem;
+        display: flex;
+        gap: 1.25rem;
+        align-items: flex-start;
+        transition: all 0.32s ease;
+      }
+
+      .cert-card:hover {
+        transform: translateY(-4px);
+        border-color: rgba(0, 242, 254, 0.2);
+        box-shadow: 0 10px 25px -10px rgba(0,0,0,0.3);
+      }
+
+      .cert-badge-container {
+        width: 60px;
+        height: 60px;
+        background: rgba(255, 255, 255, 0.03);
+        border: 1px solid rgba(255, 255, 255, 0.05);
+        border-radius: 8px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+        overflow: hidden;
+      }
+
+      .cert-badge-container img {
+        width: 80%;
+        height: 80%;
+        object-fit: contain;
+        opacity: 0.8;
+      }
+
+      .cert-card:hover .cert-badge-container img {
+        opacity: 1;
+      }
+
+      .cert-info {
+        flex-grow: 1;
+      }
+
+      .cert-title {
+        font-size: 1.05rem;
+        font-weight: 600;
+        color: var(--text-primary);
+        margin-bottom: 0.25rem;
+      }
+
+      .cert-org {
+        font-size: 0.85rem;
+        color: var(--neon-cyan);
+        margin-bottom: 0.5rem;
+        font-weight: 500;
+      }
+
+      .cert-meta {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        font-family: var(--font-mono);
+        font-size: 0.75rem;
+        color: var(--text-muted);
+      }
+
+      .cert-link {
+        color: var(--text-secondary);
+        text-decoration: none;
+        transition: color 0.2s ease;
+        display: inline-flex;
+        align-items: center;
+        gap: 0.25rem;
+      }
+
+      .cert-link:hover {
+        color: var(--neon-cyan);
+      }
+
+      /* ========================================================================= */
+      /* TECH BLOG SECTION                                                         */
+      /* ========================================================================= */
+      .blog-section {
+        padding: 6rem 0;
+        background: rgba(13, 17, 39, 0.3);
+        position: relative;
+      }
+
+      .blog-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+        gap: 2.5rem;
+      }
+
+      .blog-card {
+        background: var(--color-bg-card);
+        border: 1px solid rgba(255, 255, 255, 0.05);
+        border-radius: 14px;
+        overflow: hidden;
+        transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+        display: flex;
+        flex-direction: column;
+        height: 100%;
+        position: relative;
+      }
+
+      .blog-card:hover {
+        transform: translateY(-5px);
+        border-color: rgba(0, 242, 254, 0.2);
+        box-shadow: 0 15px 30px -10px rgba(0,0,0,0.4);
+      }
+
+      .blog-tag {
+        font-family: var(--font-mono);
+        font-size: 0.7rem;
+        color: var(--neon-purple);
+        letter-spacing: 0.05em;
+        text-transform: uppercase;
+        margin-bottom: 0.75rem;
+        display: inline-block;
+        font-weight: 500;
+      }
+
+      .blog-content {
+        padding: 2rem;
+        display: flex;
+        flex-direction: column;
+        flex-grow: 1;
+      }
+
+      .blog-meta-row {
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+        font-family: var(--font-mono);
+        font-size: 0.75rem;
+        color: var(--text-muted);
+        margin-bottom: 1rem;
+      }
+
+      .blog-header-title {
+        font-size: 1.25rem;
+        font-weight: 700;
+        color: var(--text-primary);
+        line-height: 1.4;
+        margin-bottom: 1rem;
+        transition: color 0.25s ease;
+      }
+
+      .blog-card:hover .blog-header-title {
+        color: var(--neon-cyan);
+      }
+
+      .blog-summary {
+        font-size: 0.9rem;
+        color: var(--text-secondary);
+        line-height: 1.6;
+        margin-bottom: 2rem;
+        flex-grow: 1;
+      }
+
+      .blog-read-btn {
+        margin-top: auto;
+        color: var(--neon-cyan);
+        text-decoration: none;
+        font-size: 0.875rem;
+        font-weight: 600;
+        display: inline-flex;
+        align-items: center;
+        gap: 0.35rem;
+        transition: gap 0.25s ease;
+      }
+
+      .blog-card:hover .blog-read-btn {
+        gap: 0.6rem;
+      }
+
+      /* ========================================================================= */
+      /* CONTACT FORM SECURE LAYOUT                                                */
+      /* ========================================================================= */
+      .contact-section {
+        padding: 6rem 0;
+        position: relative;
+      }
+
+      .contact-grid {
+        display: grid;
+        grid-template-columns: 0.8fr 1.2fr;
+        gap: 4rem;
+      }
+
+      .contact-sidebar {
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+      }
+
+      .contact-lead {
+        font-size: 1.5rem;
+        color: var(--text-primary);
+        font-weight: 600;
+        margin-bottom: 1.5rem;
+      }
+
+      .contact-desc {
+        color: var(--text-secondary);
+        margin-bottom: 2rem;
+      }
+
+      .contact-info-list {
+        list-style: none;
+        margin-bottom: 2rem;
+      }
+
+      .contact-info-item {
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+        margin-bottom: 1.5rem;
+        font-family: var(--font-mano);
+        font-size: 0.9rem;
+      }
+
+      .contact-icon-box {
+        width: 40px;
+        height: 40px;
+        background: var(--color-bg-accent);
+        border: 1px solid rgba(255, 255, 255, 0.05);
+        color: var(--neon-cyan);
+        border-radius: 8px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+      }
+
+      .contact-label {
+        font-size: 0.75rem;
+        color: var(--text-muted);
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+      }
+
+      .contact-value {
+        color: var(--text-primary);
+        font-weight: 500;
+      }
+
+      /* Form Container Specs */
+      .contact-form-container {
+        background: var(--color-bg-card);
+        border: 1px solid rgba(255, 255, 255, 0.05);
+        backdrop-filter: blur(8px);
+        border-radius: 16px;
+        padding: 2.5rem;
+        box-shadow: 0 15px 35px rgba(0, 0, 0, 0.3);
+        position: relative;
+        overflow: hidden;
+      }
+
+      .contact-form-container::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 3px;
+        background: linear-gradient(90deg, var(--neon-cyan), var(--neon-purple));
+      }
+
+      .form-row {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 1.5rem;
+        margin-bottom: 1.5rem;
+      }
+
+      .form-group {
+        margin-bottom: 1.5rem;
+        display: flex;
+        flex-direction: column;
+      }
+
+      .form-group.full-width {
+        margin-bottom: 2rem;
+      }
+
+      .form-label {
+        font-size: 0.775rem;
+        text-transform: uppercase;
+        font-family: var(--font-mono);
+        letter-spacing: 0.05em;
+        color: var(--text-secondary);
+        margin-bottom: 0.5rem;
+      }
+
+      .form-input {
+        background: rgba(255, 255, 255, 0.03);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        color: var(--text-primary);
+        padding: 0.85rem 1.2rem;
+        font-size: 0.925rem;
+        font-family: var(--font-sans);
+        border-radius: 8px;
+        transition: all 0.3s ease;
+      }
+
+      .form-input:focus {
+        outline: none;
+        background: rgba(255, 255, 255, 0.05);
+        border-color: var(--neon-cyan);
+        box-shadow: 0 0 10px rgba(0, 242, 254, 0.15);
+      }
+
+      textarea.form-input {
+        min-height: 140px;
+        resize: vertical;
+      }
+
+      .submit-btn {
+        width: 100%;
+        cursor: pointer;
+        outline: none;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.75rem;
+        padding: 0.95rem;
+        font-weight: 700;
+        font-size: 0.9rem;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+      }
+
+      /* Simulated Submission Modal/Message System */
+      .form-status-overlay {
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: rgba(6, 8, 20, 0.95);
+        z-index: 100;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        padding: 2rem;
+        text-align: center;
+        opacity: 0;
+        pointer-events: none;
+        transition: opacity 0.4s ease;
+      }
+
+      .form-status-overlay.active {
+        opacity: 1;
+        pointer-events: auto;
+      }
+
+      .terminal-success-box {
+        max-width: 420px;
+        border: 1px solid var(--neon-green);
+        background: rgba(6, 8, 20, 0.8);
+        box-shadow: 0 0 20px rgba(57, 255, 20, 0.15);
+        border-radius: 8px;
+        padding: 1.5rem;
+        text-align: left;
+        font-family: var(--font-mono);
+      }
+
+      .terminal-success-header {
+        display: flex;
+        justify-content: space-between;
+        margin-bottom: 1rem;
+        font-size: 0.75rem;
+        color: var(--text-muted);
+        border-bottom: 1px solid rgba(255,255,255,0.05);
+        padding-bottom: 0.5rem;
+      }
+
+      .terminal-status-light {
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        background-color: var(--neon-green);
+        box-shadow: 0 0 8px var(--neon-green);
+      }
+
+      .terminal-tag-success {
+        color: #fff;
+        background: rgba(57, 255, 20, 0.2);
+        padding: 0.15rem 0.5rem;
+        border-radius: 4px;
+        font-size: 0.7rem;
+      }
+
+      .terminal-success-body {
+        font-size: 0.85rem;
+        color: var(--neon-green);
+        line-height: 1.5;
+        white-space: pre-line;
+      }
+
+      /* ========================================================================= */
+      /* FOOTER SYSTEM                                                             */
+      /* ========================================================================= */
+      .footer {
+        background: var(--color-bg-darker);
+        border-top: 1px solid rgba(255, 255, 255, 0.04);
+        padding: 3rem 0;
+        text-align: center;
+        color: var(--text-muted);
+        font-size: 0.825rem;
+        font-family: var(--font-mono);
+      }
+
+      .footer-links {
+        display: flex;
+        justify-content: center;
+        gap: 2rem;
+        list-style: none;
+        margin-bottom: 1.5rem;
+      }
+
+      .footer-li-link {
+        color: var(--text-secondary);
+        text-decoration: none;
+        font-size: 0.8rem;
+        transition: color 0.2s ease;
+      }
+
+      .footer-li-link:hover {
+        color: var(--neon-cyan);
+      }
+
+      /* ========================================================================= */
+      /* RESPONSIVE MEDIA QUERIES (FLUID LAYOUTS FOR PHONES & ULTRA-WIDE)          */
+      /* ========================================================================= */
+      @media screen and (max-width: 1024px) {
+        .hero-grid {
+          gap: 2.5rem;
+        }
+        .hero-title {
+          font-size: 3rem;
+        }
+      }
+
+      @media screen and (max-width: 768px) {
+        .burger-menu {
+          display: block;
+        }
+
+        .nav-links {
+          position: fixed;
+          top: 70px;
+          left: 0;
+          width: 100%;
+          height: calc(100vh - 70px);
+          background: rgba(6, 8, 20, 0.98);
+          backdrop-filter: blur(20px);
+          -webkit-backdrop-filter: blur(20px);
+          flex-direction: column;
+          align-items: center;
+          justify-content: center;
+          gap: 2.5rem;
+          padding: 2rem;
+          transform: translateY(-100%);
+          opacity: 0;
+          pointer-events: none;
+          transition: transform 0.4s cubic-bezier(0.25, 1, 0.5, 1), opacity 0.3s ease;
+          border-bottom: 1px solid rgba(0, 242, 254, 0.15);
+        }
+
+        .nav-links.open {
+          transform: translateY(0);
+          opacity: 1;
+          pointer-events: auto;
+        }
+
+        .nav-link {
+          font-size: 1.25rem;
+        }
+
+        .hero-grid {
+          grid-template-columns: 1fr;
+          text-align: center;
+          gap: 3.5rem;
+        }
+
+        .hero-content {
+          align-items: center;
+        }
+
+        .hero-cta {
+          justify-content: center;
+        }
+
+        .hero-image-wrapper {
+          order: -1;
+        }
+
+        .contact-grid {
+          grid-template-columns: 1fr;
+          gap: 3rem;
+        }
+
+        .contact-sidebar {
+          text-align: center;
+        }
+
+        .contact-info-list {
+          display: grid;
+          grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+          gap: 1rem;
+          text-align: left;
+        }
+
+        .form-row {
+          grid-template-columns: 1fr;
+          gap: 1.5rem;
+        }
+      }
+
+      @media screen and (max-width: 480px) {
+        .hero-title {
+          font-size: 2.25rem;
+        }
+
+        .hero-image-card {
+          width: 260px;
+          height: 310px;
+        }
+
+        .contact-form-container {
+          padding: 1.5rem;
+        }
+      }
+    </style>
+  </head>
+  <body>
+  <!-- ========================================================================= -->
+  <!-- INSTRUCTIONS FOR BEGINNERS: HOW TO EDIT & CUSTOMIZE THIS TEMPLATE          -->
+  <!-- ========================================================================= -->
+  <!-- Welcome to your single-file portfolio template!                           -->
+  <!-- To quickly personalize this portfolio website, follow these steps:        -->
+  <!-- 1. Open this file in your favorite text editor (VS Code, Notepad, etc.).   -->
+  <!-- 2. Press Ctrl+F (or Cmd+F on Mac) to open the Search/Find bar.            -->
+  <!-- 3. Copy and search for each capitalized bracketed 'INSERT' tag.           -->
+  <!--    Common tags to customize include:                                      -->
+  <!--      - [INSERT_YOUR_NAME_HERE]                                            -->
+  <!--      - [INSERT_YOUR_ROLE_HERE]                                            -->
+  <!--      - [INSERT_YOUR_SHORT_BIO_HERE]                                       -->
+  <!--      - [INSERT_IMAGE_URL_HERE]                                            -->
+  <!-- 4. Replace each tag with your actual information. Save the file and view  -->
+  <!--    the immediate results in your browser!                                 -->
+  <!-- ========================================================================= -->
+
+    <!-- Ambient floating glowing particle orbs background -->
+    <div class="glow-orb glow-orb-one"></div>
+    <div class="glow-orb glow-orb-two"></div>
+
+    <!-- ========================================== -->
+    <!-- USER EDITABLE SECTION: NAVIGATION & LOGO   -->
+    <!-- ========================================== -->
+    <nav class="navbar">
+      <div class="container navbar-container">
+        <!-- Logo Area -->
+        <a href="#home" class="nav-logo">
+          <svg class="nav-logo-icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="16 18 22 12 16 6"></polyline>
+            <polyline points="8 6 2 12 8 18"></polyline>
+          </svg>
+          <span class="placeholder-val">[SVA12]</span>
+        </a>
+
+        <!-- Sticky Navigation Menu Links -->
+        <ul class="nav-links" id="nav-menu">
+          <li><a href="#home" class="nav-link active">Home</a></li>
+          <li><a href="#skills" class="nav-link">Skills Matrices</a></li>
+          <li><a href="#projects" class="nav-link">Showcase</a></li>
+          <li><a href="#certs" class="nav-link">Accreditation</a></li>
+          <li><a href="#blog" class="nav-link">Tech Blog</a></li>
+          <li><a href="#contact" class="nav-link">Contact</a></li>
+        </ul>
+
+        <button class="burger-menu" id="burger-btn" aria-label="Toggle navigation menu">
+          <span class="burger-line"></span>
+          <span class="burger-line"></span>
+          <span class="burger-line"></span>
+        </button>
+      </div>
+    </nav>
+
+    <!-- ========================================== -->
+    <!-- USER EDITABLE SECTION: HERO & BIOGRAPHY    -->
+    <!-- ========================================== -->
+    <section id="home" class="hero-section">
+      <div class="container hero-grid">
+        <div class="hero-content">
+          <div class="hero-greeting">
+           Dedicated to quality innovation
+          </div>
+          <h1 class="hero-title">
+            <span class="placeholder-val">Sri valli.A</span>
+          </h1>
+          <div class="hero-subtitle">
+            <span class="placeholder-val">Web developer</span>
+          </div>
+          <p class="hero-bio text-secondary">
+            <span class="placeholder-val">BCA student passionate about web development, problem-solving, and creating user-friendly digital experiences.</span>
+          </p>
+          <div class="hero-cta">
+            <a href="[INSERT_RESUME_DOWNLOAD_URL_HERE]" class="btn btn-primary" download>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                <polyline points="7 10 12 15 17 10"></polyline>
+                <line x1="12" y1="15" x2="12" y2="3"></line>
+              </svg>
+              [INSERT_RESUME_BUTTON_TEXT_HERE]
+            </a>
+            <a href="#contact" class="btn btn-secondary">
+              [INSERT_CONTACT_CTA_BUTTON_TEXT_HERE]
+            </a>
+          </div>
+          
+          <!-- Social Link Channels -->
+          <div class="social-bar">
+            <a href="[INSERT_GITHUB_PROFILE_URL_HERE]" class="social-link" target="_blank" rel="noopener noreferrer">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path>
+              </svg>
+            </a>
+            <a href="[INSERT_LINKEDIN_PROFILE_URL_HERE]" class="social-link" target="_blank" rel="noopener noreferrer">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path>
+                <rect x="2" y="9" width="4" height="12"></rect>
+                <circle cx="4" cy="4" r="2"></circle>
+              </svg>
+            </a>
+            <a href="[INSERT_TWITTER_PROFILE_URL_HERE]" class="social-link" target="_blank" rel="noopener noreferrer">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M23 3a10.9 10.9 0 0 1-3.14 1.53 4.48 4.48 0 0 0-7.86 3v1A10.66 10.66 0 0 1 3 4s-4  9 5 13a11.64 11.64 0 0 1-7 2c9 5 20 0 20-11.5a4.5 4.5 0 0 0-.08-.83A7.72 7.72 0 0 0 23 3z"></path>
+              </svg>
+            </a>
+          </div>
+        </div>
+
+        <div class="hero-image-wrapper">
+          <div class="hero-image-card">
+            <img src="[INSERT_IMAGE_URL_HERE]" alt="Enthusiast profile banner">
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================== -->
+    <!-- USER EDITABLE SECTION: SKILLS MATRIX       -->
+    <!-- ========================================== -->
+    <section id="skills" class="skills-section">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-badge">Ability Matrix</span>
+          <h2 class="section-title">Enthusiast Tech Stack & Capabilities</h2>
+        </div>
+
+        <!-- Filter category controls -->
+        <div class="skills-filter">
+          <button class="filter-btn active" data-filter="all">All Specialties</button>
+          <button class="filter-btn" data-filter="ai-data">AI & Data Analytics</button>
+          <button class="filter-btn" data-filter="dev-ops">Cloud & Core Engineering</button>
+          <button class="filter-btn" data-filter="frontend">Frontend & Graphics</button>
+        </div>
+
+        <!-- Skills Cards Deck -->
+        <div class="skills-grid" id="skills-deck">
+          <!-- Skill box 1 (AI category) -->
+          <div class="skill-card" data-category="ai-data">
+            <div class="skill-header">
+              <h3 class="skill-title"><span class="placeholder-val">Machine learning</span></h3>
+              <div class="skill-icon-wrap">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path>
+                  <polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline>
+                  <line x1="12" y1="22.08" x2="12" y2="12"></line>
+                </svg>
+              </div>
+            </div>
+            <div class="skill-meta">95%</div>
+            <div class="skill-bar-outer" title="Expected Level: [INSERT_SKILL_1_LEVEL_PERCENTAGE_HERE]">
+              <!-- We capture the percentage value in a data attribute so the JS animator loads it seamlessly -->
+              <div class="skill-bar-inner" data-width="[INSERT_SKILL_1_LEVEL_PERCENTAGE_HERE]"></div>
+            </div>
+          </div>
+
+          <!-- Skill box 2 (AI category) -->
+          <div class="skill-card" data-category="ai-data">
+            <div class="skill-header">
+              <h3 class="skill-title"><span class="placeholder-val">Communicational skills</span></h3>
+              <div class="skill-icon-wrap">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="2" y="2" width="20" height="8" rx="2" ry="2"></rect>
+                  <rect x="2" y="14" width="20" height="8" rx="2" ry="2"></rect>
+                  <line x1="6" y1="6" x2="6.01" y2="6"></line>
+                  <line x1="6" y1="18" x2="6.01" y2="18"></line>
+                </svg>
+              </div>
+            </div>
+            <div class="skill-meta">95%</div>
+            <div class="skill-bar-outer" title="Expected Level: [INSERT_SKILL_2_LEVEL_PERCENTAGE_HERE]">
+              <div class="skill-bar-inner" data-width="[INSERT_SKILL_2_LEVEL_PERCENTAGE_HERE]"></div>
+            </div>
+          </div>
+
+          <!-- Skill box 3 (Cloud category) -->
+          <div class="skill-card" data-category="dev-ops">
+            <div class="skill-header">
+              <h3 class="skill-title"><span class="placeholder-val">Web development</span></h3>
+              <div class="skill-icon-wrap">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <ellipse cx="12" cy="5" rx="9" ry="3"></ellipse>
+                  <path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"></path>
+                  <path d="M3 12c0 1.66 4 3 9 3s9-1.34 9-3"></path>
+                </svg>
+              </div>
+            </div>
+            <div class="skill-meta">95%</div>
+            <div class="skill-bar-outer" title="Expected Level: [INSERT_SKILL_3_LEVEL_PERCENTAGE_HERE]">
+              <div class="skill-bar-inner" data-width="[INSERT_SKILL_3_LEVEL_PERCENTAGE_HERE]"></div>
+            </div>
+          </div>
+
+          <!-- Skill box 4 (Cloud category) -->
+          <div class="skill-card" data-category="dev-ops">
+            <div class="skill-header">
+              <h3 class="skill-title"><span class="placeholder-val">Hardworking</span></h3>
+              <div class="skill-icon-wrap">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"></path>
+                </svg>
+              </div>
+            </div>
+            <div class="skill-meta">95%</div>
+            <div class="skill-bar-outer" title="Expected Level: [INSERT_SKILL_4_LEVEL_PERCENTAGE_HERE]">
+              <div class="skill-bar-inner" data-width="[INSERT_SKILL_4_LEVEL_PERCENTAGE_HERE]"></div>
+            </div>
+          </div>
+
+          <!-- Skill box 5 (Frontend category) -->
+          <div class="skill-card" data-category="frontend">
+            <div class="skill-header">
+              <h3 class="skill-title"><span class="placeholder-val">core Systems</span></h3>
+              <div class="skill-icon-wrap">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <polygon points="12 2 2 7 12 12 22 7 12 2"></polygon>
+                  <polyline points="2 17 12 22 22 17"></polyline>
+                  <polyline points="2 12 12 17 22 12"></polyline>
+                </svg>
+              </div>
+            </div>
+            <div class="skill-meta">95%</div>
+            <div class="skill-bar-outer" title="Expected Level: [INSERT_SKILL_5_LEVEL_PERCENTAGE_HERE]">
+              <div class="skill-bar-inner" data-width="[INSERT_SKILL_5_LEVEL_PERCENTAGE_HERE]"></div>
+            </div>
+          </div>
+
+          <!-- Skill box 6 (Frontend category) -->
+          <div class="skill-card" data-category="frontend">
+            <div class="skill-header">
+              <h3 class="skill-title"><span class="placeholder-val">Database Management</span></h3>
+              <div class="skill-icon-wrap">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 22C17.5228 22 22 17.5228 22 12C22 6.47715 17.5228 2 12 2C6.47715 2 2 6.47715 2 12C2 17.5228 6.47715 22 12 22Z"></path>
+                  <path d="M12 16.5C14.4853 16.5 16.5 14.4853 16.5 12C16.5 9.51472 14.4853 7.5 12 7.5C9.51472 7.5 7.5 9.51472 7.5 12C7.5 14.4853 9.51472 16.5 12 16.5Z"></path>
+                </svg>
+              </div>
+            </div>
+            <div class="skill-meta">95%</div>
+            <div class="skill-bar-outer" title="Expected Level: [INSERT_SKILL_6_LEVEL_PERCENTAGE_HERE]">
+              <div class="skill-bar-inner" data-width="[INSERT_SKILL_6_LEVEL_PERCENTAGE_HERE]"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================== -->
+    <!-- USER EDITABLE SECTION: PROJECTS SHOWCASE   -->
+    <!-- ========================================== -->
+    <section id="projects" class="projects-section">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-badge">Case Studies</span>
+          <h2 class="section-title">Strategic Projects Showcase</h2>
+        </div>
+
+        <div class="projects-grid">
+          <!-- Project Card 1 -->
+          <div class="project-card">
+            <div class="project-thumbnail">
+              <span class="project-cat"></span>
+              <img src="[INSERT_PROJECT_1_IMAGE_URL_HERE]" alt="Holographic visualization representing ML system">
+            </div>
+            <div class="project-body">
+              <h3 class="project-title">[INSERT_PROJECT_1_TITLE_HERE]</h3>
+              <p class="project-desc">[INSERT_PROJECT_1_DESCRIPTION_HERE]</p>
+              <div class="project-tags">
+                <span class="project-tag">AI CHAT ASSISTANCE</span>
+                <span class="project-tag">AI CHAT ASSISTANCE</span>
+                <span class="project-tag">AI CHAT ASSISTANCE</span>
+              </div>
+              <div class="project-links">
+                <a href="[INSERT_PROJECT_1_GITHUB_LINK_HERE]" class="project-link-btn secondary" target="_blank" rel="noopener noreferrer">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path>
+                  </svg>
+                  Source Code
+                </a>
+                <a href="[INSERT_PROJECT_1_DEMO_LINK_HERE]" class="project-link-btn primary" target="_blank" rel="noopener noreferrer">
+                  Live Sandbox
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <line x1="18" y1="6" x2="6" y2="18"></line>
+                    <polyline points="9 6 18 6 18 15"></polyline>
+                  </svg>
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <!-- Project Card 2 -->
+          <div class="project-card">
+            <div class="project-thumbnail">
+              <span class="project-cat">AI chat Assistance</span>
+              <img src="[INSERT_PROJECT_2_IMAGE_URL_HERE]" alt="Visual representations of neural interfaces">
+            </div>
+            <div class="project-body">
+              <h3 class="project-title"AI chat Assistance</h3>
+              <p class="project-desc">AI chat Assistance</p>
+              <div class="project-tags">
+              </div>
+              <div class="project-links">
+                <a href="[INSERT_PROJECT_2_GITHUB_LINK_HERE]" class="project-link-btn secondary" target="_blank" rel="noopener noreferrer">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path>
+                  </svg>
+                  Source Code
+                </a>
+                <a href="[INSERT_PROJECT_2_DEMO_LINK_HERE]" class="project-link-btn primary" target="_blank" rel="noopener noreferrer">
+                  Live Sandbox
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <line x1="18" y1="6" x2="6" y2="18"></line>
+                    <polyline points="9 6 18 6 18 15"></polyline>
+                  </svg>
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <!-- Project Card 3 -->
+          <div class="project-card">
+            <div class="project-thumbnail">
+              <span class="project-cat">[INSERT_PROJECT_3_CATEGORY_HERE]</span>
+              <img src="[INSERT_PROJECT_3_IMAGE_URL_HERE]" alt="Core database nodes glowing wireframes">
+            </div>
+            <div class="project-body">
+              <h3 class="project-title">[INSERT_PROJECT_3_TITLE_HERE]</h3>
+              <p class="project-desc">[INSERT_PROJECT_3_DESCRIPTION_HERE]</p>
+              <div class="project-tags">
+                <span class="project-tag">AI CHAT ASSISTANCE</span>
+                <span class="project-tag">AI CHAT ASSISTANCE</span>
+                <span class="project-tag">AI CHAT ASSISTANCE</span>
+              </div>
+              <div class="project-links">
+                <a href="[INSERT_PROJECT_3_GITHUB_LINK_HERE]" class="project-link-btn secondary" target="_blank" rel="noopener noreferrer">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path>
+                  </svg>
+                  Source Code
+                </a>
+                <a href="[INSERT_PROJECT_3_DEMO_LINK_HERE]" class="project-link-btn primary" target="_blank" rel="noopener noreferrer">
+                  Live Sandbox
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <line x1="18" y1="6" x2="6" y2="18"></line>
+                    <polyline points="9 6 18 6 18 15"></polyline>
+                  </svg>
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================== -->
+    <!-- USER EDITABLE SECTION: CERTIFICATIONS      -->
+    <!-- ========================================== -->
+    <section id="certs" class="certs-section">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-badge">Verified Credentials</span>
+          <h2 class="section-title">Certifications & Achievements</h2>
+        </div>
+
+        <div class="certs-row">
+          <!-- Cert 1 -->
+          <div class="cert-card">
+            <div class="cert-badge-container">
+              <img src="[INSERT_CERT_1_IMAGE_URL_HERE]" alt="Badge icon placeholder">
+            </div>
+            <div class="cert-info">
+              <h3 class="cert-title">[INSERT_CERT_1_TITLE_HERE]</h3>
+              <div class="cert-org">[INSERT_CERT_1_ORGANIZATION_HERE]</div>
+              <div class="cert-meta">
+                <span>Issued [INSERT_CERT_1_DATE_HERE]</span>
+                <a href="[INSERT_CERT_1_VERIFICATION_LINK_HERE]" class="cert-link" target="_blank" rel="noopener noreferrer">
+                  Verify Key
+                  <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                    <line x1="18" y1="6" x2="6" y2="18"></line>
+                    <polyline points="9 6 18 6 18 15"></polyline>
+                  </svg>
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <!-- Cert 2 -->
+          <div class="cert-card">
+            <div class="cert-badge-container">
+              <img src="[INSERT_CERT_2_IMAGE_URL_HERE]" alt="Badge icon placeholder">
+            </div>
+            <div class="cert-info">
+              <h3 class="cert-title">[INSERT_CERT_2_TITLE_HERE]</h3>
+              <div class="cert-org">[INSERT_CERT_2_ORGANIZATION_HERE]</div>
+              <div class="cert-meta">
+                <span>Issued [INSERT_CERT_2_DATE_HERE]</span>
+                <a href="[INSERT_CERT_2_VERIFICATION_LINK_HERE]" class="cert-link" target="_blank" rel="noopener noreferrer">
+                  Verify Key
+                  <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                    <line x1="18" y1="6" x2="6" y2="18"></line>
+                    <polyline points="9 6 18 6 18 15"></polyline>
+                  </svg>
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <!-- Cert 3 -->
+          <div class="cert-card">
+            <div class="cert-badge-container">
+              <img src="[INSERT_CERT_3_IMAGE_URL_HERE]" alt="Badge icon placeholder">
+            </div>
+            <div class="cert-info">
+              <h3 class="cert-title">[INSERT_CERT_3_TITLE_HERE]</h3>
+              <div class="cert-org">[INSERT_CERT_3_ORGANIZATION_HERE]</div>
+              <div class="cert-meta">
+                <span>Issued [INSERT_CERT_3_DATE_HERE]</span>
+                <a href="[INSERT_CERT_3_VERIFICATION_LINK_HERE]" class="cert-link" target="_blank" rel="noopener noreferrer">
+                  Verify Key
+                  <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                    <line x1="18" y1="6" x2="6" y2="18"></line>
+                    <polyline points="9 6 18 6 18 15"></polyline>
+                  </svg>
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================== -->
+    <!-- USER EDITABLE SECTION: TECH BLOG           -->
+    <!-- ========================================== -->
+    <section id="blog" class="blog-section">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-badge">Intellectual Capital</span>
+          <h2 class="section-title">The Enthusiast Log (Recent Blogs)</h2>
+        </div>
+
+        <div class="blog-grid">
+          <!-- Blog Card 1 -->
+          <div class="blog-card">
+            <div class="blog-content">
+              <span class="blog-tag">AI Models</span>
+              <div class="blog-meta-row">
+                <span>[INSERT_BLOG_1_DATE_HERE]</span>
+                <span>•</span>
+                <span>[INSERT_BLOG_1_READ_TIME_HERE] Read</span>
+              </div>
+              <h3 class="blog-header-title">[INSERT_BLOG_1_TITLE_HERE]</h3>
+              <p class="blog-summary">[INSERT_BLOG_1_SUMMARY_HERE]</p>
+              <a href="[INSERT_BLOG_1_URL_HERE]" class="blog-read-btn">
+                Access Feed Core
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                  <line x1="5" y1="12" x2="19" y2="12"></line>
+                  <polyline points="12 5 19 12 12 19"></polyline>
+                </svg>
+              </a>
+            </div>
+          </div>
+
+          <!-- Blog Card 2 -->
+          <div class="blog-card">
+            <div class="blog-content">
+              <span class="blog-tag">Cloud Architecture</span>
+              <div class="blog-meta-row">
+                <span>[INSERT_BLOG_2_DATE_HERE]</span>
+                <span>•</span>
+                <span>[INSERT_BLOG_2_READ_TIME_HERE] Read</span>
+              </div>
+              <h3 class="blog-header-title">[INSERT_BLOG_2_TITLE_HERE]</h3>
+              <p class="blog-summary">[INSERT_BLOG_2_SUMMARY_HERE]</p>
+              <a href="[INSERT_BLOG_2_URL_HERE]" class="blog-read-btn">
+                Access Feed Core
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                  <line x1="5" y1="12" x2="19" y2="12"></line>
+                  <polyline points="12 5 19 12 12 19"></polyline>
+                </svg>
+              </a>
+            </div>
+          </div>
+
+          <!-- Blog Card 3 -->
+          <div class="blog-card">
+            <div class="blog-content">
+              <span class="blog-tag">IT Operations</span>
+              <div class="blog-meta-row">
+                <span>[INSERT_BLOG_3_DATE_HERE]</span>
+                <span>•</span>
+                <span>[INSERT_BLOG_3_READ_TIME_HERE] Read</span>
+              </div>
+              <h3 class="blog-header-title">[INSERT_BLOG_3_TITLE_HERE]</h3>
+              <p class="blog-summary">[INSERT_BLOG_3_SUMMARY_HERE]</p>
+              <a href="[INSERT_BLOG_3_URL_HERE]" class="blog-read-btn">
+                Access Feed Core
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                  <line x1="5" y1="12" x2="19" y2="12"></line>
+                  <polyline points="12 5 19 12 12 19"></polyline>
+                </svg>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================== -->
+    <!-- USER EDITABLE SECTION: CONTACT FORM        -->
+    <!-- ========================================== -->
+    <section id="contact" class="contact-section">
+      <div class="container contact-grid">
+        <div class="contact-sidebar">
+          <div>
+            <div class="contact-lead">Let's Establish a Secure Link</div>
+            <p class="contact-desc">
+              Whether you are looking to collaborate on advanced AI deployments, cloud infrastructure modeling, or simple tech advisory - send your message securely over the network.
+            </p>
+          </div>
+
+          <ul class="contact-info-list2">
+            <li class="contact-info-item">
+              <div class="contact-icon-box">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+                  <polyline points="22,6 12,13 2,6"></polyline>
+                </svg>
+              </div>
+              <div>
+                <div class="contact-label">Endpoint Mail</div>
+                <div class="contact-value"><span class="placeholder-val">[INSERT_CONTACT_EMAIL_HERE]</span></div>
+              </div>
+            </li>
+            <li class="contact-info-item">
+              <div class="contact-icon-box">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+                  <circle cx="12" cy="10" r="3"></circle>
+                </svg>
+              </div>
+              <div>
+                <div class="contact-label">Base Location</div>
+                <div class="contact-value"><span class="placeholder-val">[INSERT_LOCATION_CITY_COUNTRY_HERE]</span></div>
+              </div>
+            </li>
+          </ul>
+        </div>
+
+        <div class="contact-form-container">
+          <!-- Terminal simulated transmission overlay feedback -->
+          <div class="form-status-overlay" id="status-overlay">
+            <div class="terminal-success-box">
+              <div class="terminal-success-header">
+                <div>link_status_success.sh</div>
+                <div class="terminal-status-light"></div>
+              </div>
+              <div class="terminal-success-body">
+                <span>[SYSTEM STATUS: OK]</span>
+                <span class="terminal-tag-success">TRANSMISSION OK</span>
+                
+                <br>
+                <span>&gt; establishing encrypted handshake...</span>
+                <span>&gt; generating routing tokens...</span>
+                <span>&gt; payload dispatch complete!</span>
+                <br>
+                <span style="color:#fff;">STATUS: Message safely routed to endpoint bucket. Thank you for connecting.</span>
+              </div>
+              <button class="btn btn-secondary" style="margin-top:1.5rem; width:100%; padding:0.6rem;" onclick="closeStatusOverlay()">
+                Acknowledge & Reset
+              </button>
+            </div>
+          </div>
+
+          <!-- The User-configurable form action endpoints -->
+          <form id="portfolio-form" action="[INSERT_CONTACT_FORM_ENDPOINT_URL_HERE]" method="POST">
+            <div class="form-row">
+              <div class="form-group">
+                <label class="form-label" for="seeker-name">Sender Identity</label>
+                <input class="form-input" type="text" id="seeker-name" name="name" placeholder="Name or Organization" required>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="seeker-email">Return Routing Address</label>
+                <input class="form-input" type="email" id="seeker-email" name="email" placeholder="email@domain.com" required>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="seeker-subject">Communication Protocol Subject</label>
+              <input class="form-input" type="text" id="seeker-subject" name="subject" placeholder="e.g. Collaboration Request" required>
+            </div>
+
+            <div class="form-group full-width">
+              <label class="form-label" for="seeker-message">Message Payload Data</label>
+              <textarea class="form-input" id="seeker-message" name="message" placeholder="Type message parameters here..." required></textarea>
+            </div>
+
+            <button type="submit" class="btn btn-primary submit-btn">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="22" y1="2" x2="11" y2="13"></line>
+                <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+              </svg>
+              Transmit Secure Message
+            </button>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================== -->
+    <!-- USER EDITABLE SECTION: FOOTER & COPYRIGHT  -->
+    <!-- ========================================== -->
+    <footer class="footer">
+      <div class="container">
+        <ul class="footer-links">
+          <li><a href="#home" class="footer-li-link">Home</a></li>
+          <li><a href="#skills" class="footer-li-link">Skills Mapping</a></li>
+          <li><a href="#projects" class="footer-li-link">Projects</a></li>
+          <li><a href="#certs" class="footer-li-link">Accreditation</a></li>
+          <li><a href="#contact" class="footer-li-link">Contact</a></li>
+        </ul>
+        <p>&copy; 2026 <span class="placeholder-val">[INSERT_YOUR_NAME_HERE]</span>. All assets validated on chain.</p>
+        <p style="margin-top: 0.5rem; font-size: 0.725rem; color: var(--text-muted);">
+          PORT SECURITY SHIELD ACTIVE // BUILD PROTOCOL STABLE
+        </p>
+      </div>
+    </footer>
+
+    <!-- ========================================================================= */
+    /* STANDALONE JAVASCRIPT SYSTEM ENGINE (INTERACTION / ROUTING / MOTION)         */
+    /* ========================================================================= */ -->
+    <script>
+      // 1. Navbar scrolled effect controller
+      const navbar = document.querySelector('.navbar');
+      window.addEventListener('scroll', () => {
+        if (window.scrollY > 50) {
+          navbar.classList.add('navbar-scrolled');
+        } else {
+          navbar.classList.remove('navbar-scrolled');
+        }
+      });
+
+      // 2. Responsive Mobile navigation toggle sliding menu
+      const burgerBtn = document.getElementById('burger-btn');
+      const navMenu = document.getElementById('nav-menu');
+      const navLinksArr = document.querySelectorAll('.nav-link');
+
+      burgerBtn.addEventListener('click', () => {
+        burgerBtn.classList.toggle('open');
+        navMenu.classList.toggle('open');
+      });
+
+      // Close menu when clicked on any navigations link
+      navLinksArr.forEach(link => {
+        link.addEventListener('click', () => {
+          burgerBtn.classList.remove('open');
+          navMenu.classList.remove('open');
+        });
+      });
+
+      // 3. Dynamic skills element categorizer / dynamic filters anims
+      const filterBtns = document.querySelectorAll('.filter-btn');
+      const skillCards = document.querySelectorAll('.skill-card');
+
+      filterBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+          // Remove active class from old filters
+          filterBtns.forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+
+          const categoryFilter = btn.getAttribute('data-filter');
+
+          skillCards.forEach(card => {
+            const cardCat = card.getAttribute('data-category');
+            if (categoryFilter === 'all' || cardCat === categoryFilter) {
+              card.style.display = 'block';
+              setTimeout(() => {
+                card.style.opacity = '1';
+                card.style.transform = 'scale(1)';
+              }, 10);
+            } else {
+              card.style.opacity = '0';
+              card.style.transform = 'scale(0.95)';
+              setTimeout(() => {
+                card.style.display = 'none';
+              }, 150);
+            }
+          });
+        });
+      });
+
+      // 4. Skills progress-bars loading mechanism on view scroll
+      const skillBars = document.querySelectorAll('.skill-bar-inner');
+      const animateSkillBars = () => {
+        skillBars.forEach(bar => {
+          const bounding = bar.getBoundingClientRect();
+          // Check if parent container has scrolled into view
+          if (bounding.top < window.innerHeight && bounding.bottom >= 0) {
+            const targetWidth = bar.getAttribute('data-width');
+            // If placeholder isn't customized yet, fallback to a sensible visual default (e.g., 85%) 
+            // so things look beautiful out of the box in the live template preview!
+            if (targetWidth.includes('INSERT_SKILL') || !targetWidth) {
+              bar.style.width = '85%';
+            } else {
+              bar.style.width = targetWidth;
+            }
+          }
+        });
+      };
+
+      // Register scroll listeners to trigger skills animations dynamically
+      window.addEventListener('scroll', animateSkillBars);
+      window.addEventListener('load', () => {
+        animateSkillBars();
+        
+        // Also load smooth image fallback helpers for beautiful visual cues 
+        document.querySelectorAll('.project-thumbnail img, .hero-image-card img').forEach(img => {
+          // Since they are placeholders like [INSERT_IMAGE_URL_HERE] - we provide a high-tech gradient canvas 
+          // visualizer background representation or direct cyber illustration as fallback if they fail
+          img.onerror = function() {
+            this.style.display = 'none';
+            const parent = this.parentNode;
+            parent.style.background = 'radial-gradient(circle, rgba(185, 47, 252, 0.2) 0%, rgba(6, 8, 20, 0.9) 100%)';
+            parent.style.border = '1px solid rgba(185, 47, 252, 0.15)';
+            
+            // Add custom visual placeholder cue inside parent
+            if (!parent.querySelector('.cue')) {
+              const cue = document.createElement('div');
+              cue.className = 'cue';
+              cue.style.position = 'absolute';
+              cue.style.color = 'var(--neon-purple)';
+              cue.style.fontFamily = 'var(--font-mono)';
+              cue.style.fontSize = '0.75rem';
+              cue.style.textShadow = '0 0 8px rgba(185, 47, 252, 0.5)';
+              cue.style.textAlign = 'center';
+              cue.style.padding = '1rem';
+              cue.innerHTML = `[SCREEN SHIFT PROTOCOL ACTIVE] &lt;br&gt;&lt;span style="color:var(--text-muted);font-size:0.655rem;"&gt;Awaiting file: URL insertion&lt;/span&gt;`;
+              parent.appendChild(cue);
+            }
+          };
+          // Force reload hook to trigger is source matches placeholders
+          if (img.src.includes('INSERT_IMAGE_URL') || img.src.includes('INSERT_PROJECT')) {
+            img.dispatchEvent(new Event('error'));
+          }
+        });
+      });
+
+      // 5. Encrypted message routing dispatch simulator
+      const contactForm = document.getElementById('portfolio-form');
+      const statusOverlay = document.getElementById('status-overlay');
+
+      contactForm.addEventListener('submit', (e) => {
+        const actionAttr = contactForm.getAttribute('action');
+        
+        // If they set it to a real form endpoint (e.g. formspree, herotops, mailer), let it post naturally
+        if (actionAttr && !actionAttr.includes('INSERT_CONTACT_FORM_ENDPOINT')) {
+          return; // Let standard form POST take place
+        }
+
+        // Otherwise prevent sending and show high fidelity terminal success overlay
+        e.preventDefault();
+        statusOverlay.classList.add('active');
+      });
+
+      function closeStatusOverlay() {
+        statusOverlay.classList.remove('active');
+        contactForm.reset();
+      }
+
+      // 6. Navigation Link Highlighting on scrolling to active section
+      const sections = document.querySelectorAll('section');
+      window.addEventListener('scroll', () => {
+        let currentSectionId = '';
+        sections.forEach(sec => {
+          const secTop = sec.offsetTop;
+          const secHeight = sec.clientHeight;
+          if (window.scrollY >= (secTop - 150)) {
+            currentSectionId = sec.getAttribute('id');
+          }
+        });
+
+        navLinksArr.forEach(link => {
+          link.classList.remove('active');
+          if (link.getAttribute('href').slice(1) === currentSectionId) {
+            link.classList.add('active');
+          }
+        });
+      });
+    </script>
+  </body>
+</html>
